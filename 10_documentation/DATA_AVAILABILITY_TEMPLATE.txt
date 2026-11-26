@@ -1,0 +1,6 @@
+DO NOT insert this as a completed availability statement before files are uploaded and verified.
+
+Template after final upload:
+The data and analysis code supporting this study are available at [verified repository URL], version [release tag or commit]. [If archived: The archived release is available at https://doi.org/[actual DOI].]
+
+Replace brackets with verified values. If any data are excluded, describe the actual restrictions. No DOI or repository URL has been assigned in this local scaffold.

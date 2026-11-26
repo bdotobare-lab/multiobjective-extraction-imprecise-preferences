@@ -1,0 +1,17 @@
+# Local and temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+*.bak
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+Submission_private/
