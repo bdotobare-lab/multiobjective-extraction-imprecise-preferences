@@ -1,6 +1,7 @@
 DO NOT insert this as a completed availability statement before files are uploaded and verified.
 
 Template after final upload:
-The data and analysis code supporting this study are available at [verified repository URL], version [release tag or commit]. [If archived: The archived release is available at https://doi.org/[actual DOI].]
+The data and analysis code supporting this study are available at https://github.com/bdotobare-lab/multiobjective-extraction-imprecise-preferences, version [release tag or commit]. [If archived: The archived release is available at https://doi.org/[actual DOI].]
 
-Replace brackets with verified values. If any data are excluded, describe the actual restrictions. No DOI or repository URL has been assigned in this local scaffold.
+Replace brackets with verified values. If any data are excluded, describe the actual restrictions. The public repository has been created. Final scientific files and a versioned release are pending; no DOI has been assigned.
+

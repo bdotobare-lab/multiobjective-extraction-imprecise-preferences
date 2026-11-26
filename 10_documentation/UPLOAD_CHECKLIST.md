@@ -1,6 +1,6 @@
 # Final upload checklist
 
-- [ ] Confirm the GitHub owner is the newly created account, not Maperez3-ch.
+- [x] Repository created in the bdotobare-lab account.
 - [ ] Confirm author approval and sharing rights for the files.
 - [ ] Upload final data, dictionary, code, dependencies and reproduction instructions.
 - [ ] Upload final figures, tables and supplement; manuscript and highlights when authorized for public sharing.
@@ -20,3 +20,4 @@ Sources:
 - https://www.sciencedirect.com/journal/food-and-bioproducts-processing/publish/guide-for-authors
 - https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
 - https://docs.github.com/en/repositories/archiving-a-github-repository/referencing-and-citing-content
+
