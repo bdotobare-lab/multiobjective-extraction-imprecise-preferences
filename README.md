@@ -1,6 +1,8 @@
-# Manuscript and reproducibility materials — FBP
+# A decision approach for multi-objective extraction of natural products under imprecise preference weights: Hot-water and ultrasound-assisted extraction of Plantago major seed mucilage as a case study
 
 Status: repository scaffold. Final research files have not been uploaded. No article acceptance, publication, DOI or completed data deposit is claimed.
+
+The study integrates Pareto fronts, preference-weight mapping, Monte Carlo acceptability, simultaneous statistical comparisons and model-based operating regions, using hot-water and ultrasound-assisted extraction as a case study.
 
 This workspace is prepared for a submission to Food and Bioproducts Processing (IChemE/Elsevier). Folder names are an organizational choice, not a journal requirement.
 
@@ -19,7 +21,7 @@ This workspace is prepared for a submission to Food and Bioproducts Processing (
 
 ## Availability and citation
 
-Repository: https://github.com/bdotobare-lab/plantago-mucilage-multiobjective. A GitHub URL is not a DOI. Before claiming data and code are available, upload the final files and verify that another reader can access and reproduce them. A versioned release can subsequently be archived with Zenodo to obtain a DOI.
+Repository: https://github.com/bdotobare-lab/multiobjective-extraction-imprecise-preferences. A GitHub URL is not a DOI. Before claiming data and code are available, upload the final files and verify that another reader can access and reproduce them. A versioned release can subsequently be archived with Zenodo to obtain a DOI.
 
 No reuse license has been selected. The authors must confirm rights and license choices before the final public release.
 
@@ -29,4 +31,5 @@ Editorial correspondence, signed forms and internal drafts belong in the separat
 
 Official guide: https://www.sciencedirect.com/journal/food-and-bioproducts-processing/publish/guide-for-authors
 Submission: https://submit.elsevier.com/FBP
+
 
