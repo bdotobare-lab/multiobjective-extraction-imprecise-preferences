@@ -1,26 +1,87 @@
-# A decision approach for multi-objective extraction of natural products under imprecise preference weights: Hot-water and ultrasound-assisted extraction of Plantago major seed mucilage as a case study
+# Code and data for "A decision framework for multi-objective process optimisation under imprecise preference weights and model uncertainty"
 
-Research data and analysis code supporting the study.
+Full title: *A decision framework for multi-objective process optimisation under imprecise preference
+weights and model uncertainty: Application to hot-water and ultrasound-assisted extraction*
+(B. D. Tobar-Espinoza, M. Pérez-Vera, P. Ohlsen, J. R. Pérez-Correa). The data are from the extraction of
+*Plantago major* seed mucilage.
 
-**Status:** preparation scaffold only. Final experimental data and executable analysis code have not yet been uploaded or validated. No DOI has been assigned.
+The code generates the numerical analysis outputs, figures and `Supplementary_Data.xlsx` from
+the experimental data provided in this repository.
 
-## Contents
+## Layout
 
-- `data/`: experimental design, individual measurements and confirmation experiments, with variable definitions and units.
-- `code/`: final analysis scripts, configuration, dependencies and reproduction instructions.
+```
+data/                        raw data (see data/README.md)
+code/
+  run_analysis.py            the single entry point: runs everything below
+  settings.py                domain, desirability limits, scenarios, grids, seeds
+  core.py                    data loading, response surface models, desirability, cells
+  models.py                  model selection, ANOVA, diagnostics, specification sensitivity
+  pareto.py                  NSGA-II Pareto front, individual optima, preference scenarios
+  preferences.py             preference-operation map, acceptability (SMAA), limit sensitivity
+  robustness.py              distinguishability (Scheffé/Šidák), model-based operating region
+  validation.py              confirmation runs: Welch tests, prediction intervals
+  figures.py                 Figures 2-7 and S1-S3
+  workbook.py                CSV tables and Supplementary_Data.xlsx
+  figure1_framework.py       Figure 1 (diagram, no data)
+  coefficient_uncertainty.py Table S9 (reuses the data and fitted models of the main analysis)
+requirements.txt
+```
 
-The study combines Pareto fronts, preference-weight mapping, Monte Carlo acceptability, simultaneous statistical comparisons and model-based operating regions. The final deposit should contain the inputs and code needed to reproduce the reported analyses, including sensitivity analyses.
+## Installation and use
 
-## Reproducing the study
+Python 3.12 or later.
 
-Execution instructions, software versions, random seeds and expected outputs will be added with the final code. No reproduction claim is made at this stage.
+```
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt        # Windows: .venv\Scripts\pip ...
+.venv/bin/python code/run_analysis.py            # Windows: .venv\Scripts\python ...
+```
 
-## Availability and citation
+The command writes `tables/*.csv`, `Supplementary_Data.xlsx` and Figures 1-7 and S1-S3 to `output/`
+(`--output DIR` to change it). Figures are saved as PDF and 600-dpi PNG, with 1000-dpi TIFF for Figures 1-7.
+The detailed Table S9 results are exported as three separate CSV files in `tables/`.
+Run time on a laptop: about 20 min, of which about 17 min is the coefficient-uncertainty
+propagation of Table S9; `--skip-s9` omits that step.
 
-Repository: https://github.com/bdotobare-lab/multiobjective-extraction-imprecise-preferences
+## Outputs and the article
 
-After final files are uploaded and verified, a versioned release may be archived in Zenodo for a DOI. Cite that archived version for the article and use GitHub for ongoing code access. Do not describe the data as publicly available until the actual files are present.
+| Article | Output |
+|---|---|
+| Table 1 | `T02_design_and_domain` |
+| Table 2 | `T17_RSM_model_summary`, `S04_final_model_ANOVA` |
+| Table 3 | `T04_preference_scenarios` (equal weights with continuous check: `T05_recommended_condition`) |
+| Table 4 | `T16_validation_vs_PI` (full: `T14_observed_vs_predicted`) |
+| Table S1 | `T01_model_coefficients` |
+| Table S2 | `S03_final_model_quality`, `S04_final_model_ANOVA` |
+| Table S3 | `S22_specification_sensitivity`, `S23_materiality`, `S20_domain_sensitivity_HWE`, `S28_refit_without_USAE-13` |
+| Table S4 | `T15_acceptability_summary`, `S26_acceptability_cells`, `S27_Monte_Carlo_convergence` |
+| Table S5 | `T08_relevance_summary` (per solution: `T07_front_relevance`) |
+| Table S6 | `T09_operating_region` (grid points: `S15_operating_region_points`) |
+| Table S7 | `T12_validation_Welch`, `T10_validation_descriptive` |
+| Table S8 | `S30_limit_sensitivity` |
+| Table S9 | `TableS9_summary`, `TableS9_cells`, `TableS9_models` |
+| Section 3.1 | `S02_model_selection_trace`, `S08_Pareto_front_*`, `S09_front_dimensionality`, `S09_front_vs_continuous`, `T03_individual_optima` |
+| Section 3.2 | `S11_preference_map_*`, `S13_scenarios_vs_map`, `T06_physical_comparison` |
+| Section 2.3 (Σx⁴) | `HWE_design_sum_x4` |
+| Figures 1-7, S1-S3 | `figures/Figure_1_framework` ... `Figure_7_validation`, `Figure_S1_model_specification`, `Figure_S2_front_differences`, `Figure_S3_operating_region_HWE` |
 
-## Reuse
+Every sheet of `Supplementary_Data.xlsx` other than Index, Variables and Data_* is the CSV file of
+the same name.
 
-A data and code license has not yet been selected; the rights holders must confirm the license before the scientific release.
+## Seeds and settings
+
+NSGA-II: population 200, 300 generations, seeds 20260827, 20260828 and 20260829; differential
+evolution and global seed 20260827; preference acceptability 20260925 (20,000 Dirichlet draws per
+distribution); coefficient-uncertainty propagation 20261124. All other settings are in
+`code/settings.py` and in Supplementary Note S1.
+
+## Reproducibility note
+
+The Pareto fronts are generated by NSGA-II followed by local SLSQP refinement, which is sensitive
+to floating-point differences between platforms and BLAS libraries. With the same seeds and library
+versions, the response surface models, the validation statistics and Table S9 are reproduced to
+machine precision on different platforms, whereas the number of front solutions and the quantities
+selected on the front can differ in the last reported digits (for example, the HWE equal-weight
+pH 6.38 instead of 6.39 on Windows x86-64 with Python 3.14, compared with the article's macOS arm64
+run with Python 3.12).
